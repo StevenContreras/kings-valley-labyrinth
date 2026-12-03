@@ -5,9 +5,11 @@ import "./Board.css";
 
 type BoardProps = {
     gameState: GameState;
+    selectedPieceId: string | null;
+    onPieceSelect: (pieceId: string) => void;
 };
 
-export default function Board({ gameState }: BoardProps) {
+export default function Board({ gameState, selectedPieceId, onPieceSelect }: BoardProps) {
     return (
         <div
             className ="board"
@@ -32,12 +34,28 @@ export default function Board({ gameState }: BoardProps) {
 
                 const isValley = isSamePosition(position, VALLEY_POSITION);
 
+                const isSelected = piece && piece.id === selectedPieceId;
+
 
                 return (
                     <div
                         key={index}
-                        className ={`cell ${isWall ? "wall" : ""} ${isValley ? "valley" : ""}`}
-                    >{pieceDisplay}</div>
+                        className ={`cell ${isWall ? "wall" : ""} ${isValley ? "valley" : ""} ${isSelected ? "selected" : ""}`}
+                        onClick={() => piece && piece.owner === gameState.currentPlayer && onPieceSelect(piece.id)}
+                    >
+                        {piece && (
+                            <span
+                                className={`piece ${
+                                    piece.owner === "PLAYER_ONE" 
+                                        ? "piece-player-one" 
+                                        : "piece-player-two"
+                                }`}
+                            >
+                                {pieceDisplay}
+                            </span>
+
+                        )}
+                    </div>
                 )
             })}
 

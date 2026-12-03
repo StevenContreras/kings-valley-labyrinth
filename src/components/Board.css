@@ -13,9 +13,29 @@
     justify-content: center;
     background: #eee4cf;
 }
-.wall {
-    background-color: #555;
+.piece {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: white;
+    font-weight: 700;
+}
+.piece-player-one {
+    background-color: #2457a7;
+}
+.piece-player-two {
+    background-color: #b33131;
 }
 .valley {
     background-color: #D6AD42;
+}
+.wall {
+    background-color: #555;
+}
+.selected {
+    outline: 3px solid limegreen;
+    outline-offset: -3px;
 }
